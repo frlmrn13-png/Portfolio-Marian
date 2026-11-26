@@ -1278,6 +1278,18 @@
     setTimeout(() => heading.focus({ preventScroll: true }), reducedMotion() ? 0 : 450);
   }
 
+  // Dentro de un iframe (el portfolio), el salto nativo de un ancla también
+  // desplaza la página que lo contiene: hacemos el desplazamiento solo aquí.
+  function scrollInsideFrame(e, hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - padding;
+    window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion() ? 'auto' : 'smooth' });
+    history.replaceState(null, '', hash);
+  }
+
   /* -------------------------------------------------------------------
      14. VARIOS
      ------------------------------------------------------------------- */
@@ -1347,6 +1359,7 @@
     const anchor = e.target.closest('a[href^="#"]');
     if (anchor && anchor.getAttribute('href').length > 1) {
       if (modal.el.open) modal.close();
+      if (window.self !== window.top) scrollInsideFrame(e, anchor.getAttribute('href'));
       focusSection(anchor.getAttribute('href'));
     }
 
