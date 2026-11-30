@@ -22,6 +22,7 @@
   font-weight: 650;
   text-align: left;
   color: var(--granate);
+  background: none;
   border: 0;
   rotate: -0.8deg;
   cursor: pointer;
