@@ -11,6 +11,7 @@ import { Garabatos } from '../ds/organisms/Garabatos'
 import { MarcoMovil, MarcoPortatil } from '../ds/atoms/Marcos'
 import { Threads, type Pt, type ThreadDef } from '../ds/organisms/Threads'
 import { expedienteHref, Link, paths, urlPublica } from '../lib/router'
+import { sinSaltos } from '../lib/sinSaltos'
 import { href } from './Cases'
 import { Boton } from '../ds/atoms/Boton'
 import { Icono } from '../ds/atoms/Icono'
@@ -153,7 +154,13 @@ function MovilVivo({ url, titulo }: { url: string; titulo: string }) {
     <div className={`${s.movil} ${s.movilVivo}`}>
       <span ref={caja} className={s.pantallaMovil}>
         {on ? (
-          <iframe src={url} title={titulo} loading="lazy" style={{ transform: `scale(${k})` }} />
+          <iframe
+            src={url}
+            title={titulo}
+            loading="lazy"
+            style={{ transform: `scale(${k})` }}
+            onLoad={ev => sinSaltos(ev.currentTarget)}
+          />
         ) : (
           <button type="button" className={s.encender} onClick={() => setOn(true)}>
             <Icono nombre="encender" />
@@ -183,7 +190,13 @@ function PortatilVivo({ url, titulo }: { url: string; titulo: string }) {
       <span className={s.portatilPantalla}>
         <span ref={caja} className={s.pantallaWeb}>
           {on ? (
-            <iframe src={url} title={titulo} loading="lazy" style={{ transform: `scale(${k})` }} />
+            <iframe
+            src={url}
+            title={titulo}
+            loading="lazy"
+            style={{ transform: `scale(${k})` }}
+            onLoad={ev => sinSaltos(ev.currentTarget)}
+          />
           ) : (
             <button type="button" className={s.encender} onClick={() => setOn(true)}>
               <Icono nombre="encender" />
