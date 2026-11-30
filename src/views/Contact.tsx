@@ -3,6 +3,7 @@ import { contacto, pages, ui } from '../content'
 import { PageShell } from '../ds/layouts/PageShell'
 import { Logo } from '../ds/organisms/Header'
 import { Boton } from '../ds/atoms/Boton'
+import { CLAVE_FORMULARIO } from '../lib/formulario'
 import p from '../ds/layouts/PageShell.module.css'
 import s from './Contact.module.css'
 
@@ -18,12 +19,6 @@ function validar(c: Campos): Errores {
   if (!c.idea.trim()) e.idea = ui.form.faltaIdea
   return e
 }
-
-/**
- * Clave pública de Web3Forms: lleva los mensajes a frlmrn13@gmail.com. Sin ella, el
- * formulario abre el programa de correo. No es secreta: el servicio la pide en la web.
- */
-const CLAVE_FORMULARIO = 'e839704a-8324-455a-849e-8f24a36d4df1'
 
 /**
  * Ficha de proyecto: el formulario de contacto (compartido por la versión en

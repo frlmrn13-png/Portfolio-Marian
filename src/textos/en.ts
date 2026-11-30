@@ -1,3 +1,4 @@
+import { encuestaEn } from './encuestaPath6'
 import { paths } from '../lib/router'
 import type { Textos } from './es'
 
@@ -1613,6 +1614,7 @@ export const en: Textos = {
         },
         webDespues: true,
         probarEn: 'movil',
+        encuesta: encuestaEn,
       },
       cambios: {
         titulo: 'Design decisions',

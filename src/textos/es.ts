@@ -1,3 +1,4 @@
+import { encuestaEs, type TextosEncuesta } from './encuestaPath6'
 import type { HintText } from '../ds/molecules/Hint'
 import { paths } from '../lib/router'
 
@@ -675,6 +676,8 @@ export type Expediente = {
     webDespues?: boolean
     /** Dónde se prueba el prototipo en vivo en pantallas anchas */
     probarEn?: 'movil' | 'portatil'
+    /** Encuesta sobre el prototipo */
+    encuesta?: TextosEncuesta
     /** Realidad aumentada: pasos del prototipo y lo explorado en Figma */
     ar?: {
       titulo: string
@@ -1799,6 +1802,7 @@ export const expedientes: Record<string, Expediente> = {
       },
       webDespues: true,
       probarEn: 'movil',
+      encuesta: encuestaEs,
     },
     cambios: {
       titulo: 'Decisiones de diseño',

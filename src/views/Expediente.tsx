@@ -6,6 +6,7 @@ import { Fichas, Huellas, type Ficha } from '../ds/organisms/Archivo'
 import { CatPaw } from '../ds/molecules/CatPaw'
 import { Contrastes, Lamina, LaminaPestanas } from '../ds/organisms/Diagramas'
 import type { Diagrama } from '../textos/es'
+import { Encuesta } from '../ds/organisms/Encuesta'
 import { Garabatos } from '../ds/organisms/Garabatos'
 import { MarcoMovil, MarcoPortatil } from '../ds/atoms/Marcos'
 import { Threads, type Pt, type ThreadDef } from '../ds/organisms/Threads'
@@ -735,6 +736,8 @@ export function Expediente({ id }: { id: string }) {
               </a>
             </div>
           </div>
+
+          {sol.encuesta && <Encuesta t={sol.encuesta} proyecto={card.nombre} />}
 
           <section className={s.ia} data-revela aria-labelledby="ia">
             <svg className={s.iaIcono} viewBox="0 0 24 24" aria-hidden="true">

@@ -1,0 +1,300 @@
+/* Encuesta por partes: la misma ficha impresa que la de Contacto, sin girar
+   tanto porque es más alta. */
+.zona {
+  max-width: 720px;
+  margin: 60px auto 0;
+  scroll-margin-top: 110px;
+}
+
+/* Cerrada: una tira de papel que se pulsa */
+.tira {
+  composes: hoja-rasgada from global;
+  --rasgado: var(--rasgado-ancho);
+  --papel-1: var(--cartulina-clara-1);
+  --papel-2: var(--cartulina-clara-2);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  margin: 0 auto;
+  padding: 12px 30px;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  color: var(--granate);
+  border: 0;
+  rotate: -0.8deg;
+  cursor: pointer;
+  transition: translate var(--dur-hover) var(--ease-out);
+}
+
+.tira:hover {
+  translate: 0 -3px;
+}
+
+.tira:focus-visible {
+  outline: 2px solid var(--granate);
+  outline-offset: 4px;
+}
+
+.tira svg {
+  flex: none;
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: rotate var(--dur-media) var(--ease-out);
+}
+
+.tira[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+
+.ficha {
+  margin-top: 26px;
+  rotate: 0.3deg;
+  animation: desplegar var(--dur-media) var(--ease-out);
+}
+
+@keyframes desplegar {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+
+.titulo {
+  composes: rotulo from global;
+  margin: 0;
+  font-size: 0.94em;
+}
+
+.paso {
+  white-space: nowrap;
+}
+
+.intro {
+  margin: 0 0 1.4em;
+  line-height: 1.5;
+  color: var(--texto-2);
+}
+
+.seccion {
+  margin: 0 0 0.8em;
+  font-weight: 780;
+  font-size: 1.5em;
+  letter-spacing: -0.02em;
+  color: var(--granate);
+}
+
+.seccion:focus {
+  outline: none;
+}
+
+.avance {
+  display: flex;
+  gap: 6px;
+  margin: -0.4em 0 1.5em;
+}
+
+.avance span {
+  flex: 1;
+  height: 4px;
+  background: rgb(60 40 20 / 0.18);
+}
+
+.avance .hecha {
+  background: var(--marino);
+}
+
+.grupo {
+  min-width: 0;
+  margin: 0 0 1.8em;
+  padding: 0;
+  border: 0;
+}
+
+.grupo legend {
+  margin-bottom: 0.5em;
+  padding: 0;
+  font-weight: 600;
+  font-size: 0.95em;
+  line-height: 1.35;
+  color: var(--texto);
+}
+
+.ayuda {
+  margin: -0.2em 0 0.6em;
+  font-size: 0.85em;
+  color: var(--texto-3);
+}
+
+.grupo .texto {
+  min-height: 5em;
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.cinco {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.once {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 0.35em;
+}
+
+.opcion {
+  position: relative;
+}
+
+/* El botón de opción está, pero no se ve: lo que se pulsa es la casilla impresa */
+.opcion input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcion span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0.4em 0.9em;
+  font-size: 0.9em;
+  color: var(--texto);
+  border: 1.4px solid rgb(60 40 20 / 0.45);
+  transition:
+    border-color var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out);
+}
+
+.cinco .opcion span,
+.once .opcion span {
+  padding-inline: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .opcion input:hover + span {
+    border-color: var(--granate);
+  }
+}
+
+.opcion input:checked + span {
+  color: var(--texto-claro);
+  background: var(--granate);
+  border-color: var(--granate);
+}
+
+.opcion input:focus-visible + span {
+  outline: 2px solid var(--granate);
+  outline-offset: 2px;
+}
+
+.extremos {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 0.5em 0;
+  font-size: 0.8em;
+  color: var(--texto-3);
+}
+
+/* La leyenda de una matriz sigue a la vista, bajo la cabecera, mientras se responde */
+.leyenda {
+  position: sticky;
+  top: 66px;
+  z-index: 1;
+  margin: 0;
+  padding: 0.6em 0;
+  background: var(--hoja-2);
+}
+
+/* Matriz: frase a la izquierda y notas a la derecha */
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 290px);
+  gap: 0.6em 1.4em;
+  align-items: center;
+  padding: 0.7em 0;
+  border-top: 1px solid rgb(60 40 20 / 0.18);
+}
+
+.fila p {
+  margin: 0;
+  font-size: 0.92em;
+  line-height: 1.4;
+}
+
+.botones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.atras {
+  min-height: 44px;
+  padding: 0 0.4em;
+  font: inherit;
+  font-weight: 600;
+  color: var(--granate);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.atras:focus-visible {
+  outline: 2px solid var(--granate);
+  outline-offset: 2px;
+}
+
+.privacidad {
+  margin: 1em 0 0;
+  font-size: 0.8em;
+  line-height: 1.45;
+  color: var(--texto-3);
+}
+
+@media (max-width: 640px) {
+  .ficha {
+    padding: 1.8em 1.2em 1.2em;
+  }
+  .fila {
+    grid-template-columns: 1fr;
+  }
+  .once {
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .botones {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0.4em;
+  }
+  .botones > * {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opcion span,
+  .tira,
+  .tira svg {
+    transition: none;
+  }
+  .ficha {
+    animation: none;
+  }
+}
