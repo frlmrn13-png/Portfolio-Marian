@@ -185,7 +185,7 @@ export const cards: Record<CardItem['id'], CardItem> = {
     alt: 'El panel de MASSolisapp en un portátil y la app del profesional en un móvil',
     numero: '01',
     nombre: 'MASSolisapp',
-    descripcion: 'Plataforma de gestión de servicios',
+    descripcion: 'Plataforma de gestión, web y marca',
     to: `${paths.casos}/massolis`,
     nota: ['Todo el equipo,', 'en una pantalla.'],
   },
@@ -339,10 +339,10 @@ export type Caso = {
 export const casos: Caso[] = [
   {
     id: 'massolis',
-    categoria: 'Plataforma de gestión · Panel web, app y portal del cliente',
+    categoria: 'Plataforma de gestión y presencia digital · Panel, app, portal, web y marca',
     descripcion:
-      'UX/UI de una herramienta de operaciones para Massoluciones: un panel web para organizar servicios, agenda y equipo, una app para que cada profesional lleve su día con tareas, fotos y el manual digital, un portal para el cliente y facturación.',
-    claves: ['Research desde operaciones', 'Panel, app y portal del cliente', 'Prototipo con agentes de IA'],
+      'UX/UI de una herramienta de operaciones para Massoluciones: un panel web para organizar servicios, agenda y equipo, una app para que cada profesional lleve su día con tareas, fotos y el manual digital, un portal para el cliente y facturación. Para la misma empresa, con su marca MASSolis, diseñé también el logo, la web massolis.com y el Instagram.',
+    claves: ['Research desde operaciones', 'Panel, app y portal del cliente', 'Logo, web e Instagram'],
     nota: ['Todo el equipo,', 'en una pantalla.'],
   },
   {
@@ -1272,22 +1272,22 @@ export const expedientes: Record<string, Expediente> = {
     },
   },
   massolis: {
-    categoria: 'Plataforma de gestión · Panel web, app y portal del cliente',
-    lead: 'UX/UI de una plataforma de operaciones para una empresa de limpieza y mantenimiento, con tres productos sobre los mismos datos: un panel para la oficina, una app para las profesionales y un portal para el cliente.',
+    categoria: 'Plataforma de gestión y presencia digital · Panel, app, portal, web y marca',
+    lead: 'UX/UI de una plataforma de operaciones para una empresa de limpieza y mantenimiento, con tres productos sobre los mismos datos: un panel para la oficina, una app para las profesionales y un portal para el cliente. Para la misma empresa diseñé también su presencia digital: el logo, la web massolis.com y el Instagram.',
     ficha: [
       { k: 'Cliente', v: 'Massoluciones · encargo directo de su CEO' },
       { k: 'Mi rol', v: 'Research, UX, diseño UI, testing y prototipo; también el logo, la web y el Instagram' },
       { k: 'Equipo', v: 'Dos personas: diseño (yo) y desarrollo backend' },
-      { k: 'Contexto', v: 'Proyecto real · 2026–actualidad · backend en desarrollo' },
-      { k: 'Herramientas', v: 'Figma · Agentes de IA · React · TypeScript' },
+      { k: 'Contexto', v: 'Proyecto real · 2026–actualidad · web publicada; backend de la app en desarrollo' },
+      { k: 'Herramientas', v: 'Figma · Agentes de IA · React · TypeScript · HTML y CSS' },
     ],
     prototipo: '/prototipos/massolis/index.html',
     resumen: {
       problema: 'Diez profesionales y la oficina se organizaban con un Excel en Drive y WhatsApp: horarios con errores, y fotos e incidencias perdidas entre mensajes.',
-      papel: 'Hice el research, la UX, la UI, el testing y el prototipo; otra persona desarrolla el backend.',
-      decision: 'Tres productos sobre los mismos datos, con la app pensada para el móvil: cerrar un servicio exige la foto del después.',
+      papel: 'Hice el research, la UX, la UI, el testing y el prototipo; otra persona desarrolla el backend. Diseñé también el logo, la web y el Instagram de la marca.',
+      decision: 'Tres productos sobre los mismos datos, con la app pensada para el móvil: cerrar un servicio exige la foto del después. Y una sola marca, de la web al portal del cliente.',
     },
-    resultado: 'Un prototipo funcional que reúne el horario, las fotos y las incidencias en un solo sitio, en lugar de Excel y WhatsApp. El backend sigue en desarrollo.',
+    resultado: 'Un prototipo funcional que reúne el horario, las fotos y las incidencias en un solo sitio, en lugar de Excel y WhatsApp. El backend sigue en desarrollo. La web massolis.com está publicada y en uso desde noviembre de 2026.',
     reto: {
       titulo: 'Contexto y reto',
       texto: [
@@ -1502,7 +1502,7 @@ export const expedientes: Record<string, Expediente> = {
     },
     cambios: {
       titulo: 'Decisiones de diseño',
-      nota: 'Cada problema de la investigación pedía una decisión. Estas son las más importantes; pasa las pestañas.',
+      nota: 'Cada problema de la investigación pedía una decisión; en la web, también cada revisión con la empresa. Estas son las más importantes; pasa las pestañas.',
       items: [
         { tab: 'Horario', antes: 'Un Excel compartido que cada una editaba a su manera: formatos cambiados y errores.', despues: 'Una sola agenda en el panel. Cada profesional ve su día en la app, sin poder romper nada.' },
         { tab: 'Móvil', antes: 'El Excel de Drive no estaba pensado para el móvil, que es donde trabajan.', despues: 'App hecha para el móvil: botones grandes, cinco pestañas abajo y lo urgente arriba.' },
@@ -1511,11 +1511,15 @@ export const expedientes: Record<string, Expediente> = {
         { tab: 'Incidencias', antes: 'Se contaban por WhatsApp, mezcladas con todo.', despues: 'Con tipo, descripción y foto, unidas al servicio, y la oficina responde en la misma conversación.' },
         { tab: 'Cierre', antes: 'Al finalizar, el servicio pasaba directamente a «Completado».', despues: 'Cierre en dos pasos: la profesional finaliza y la oficina revisa las evidencias y lo valida.' },
         { tab: 'Facturación', antes: 'La factura se preparaba aparte, en una plantilla de Excel.', despues: 'Sale de las horas de los servicios completados, y lo ya facturado no se puede cobrar dos veces.' },
+        { tab: 'Web: portada', antes: 'Primeras versiones con un velo gris sobre la foto y personas limpiando.', despues: 'Una estancia limpia, sin personas, con el texto sobre azul marino y las estrellas del logo brillando.' },
+        { tab: 'Web: contacto', antes: 'El formulario de presupuesto, largo, a la vista desde el principio.', despues: 'Se abre en una ventana al pulsar «Pide presupuesto»; en la página quedan tres pasos y un botón.' },
+        { tab: 'Web: preguntas', antes: 'Una primera versión de preguntas frecuentes demasiado genérica.', despues: 'Diez preguntas concretas sacadas del manual de la empresa, con filtro por tema.' },
+        { tab: 'Símbolo', antes: 'Un círculo decorativo que no contaba nada de la empresa.', despues: 'El infinito del logo se dibuja con un destello y aparece la estrella: equilibrio con el medio ambiente.' },
       ],
     },
     estilo: {
       titulo: 'Sistema de diseño Suave',
-      nota: 'La CEO quería algo elegante y acorde con la empresa, así que partí de los azules de su marca. Las tres interfaces comparten un único sistema en Figma y en código: una sola tipografía, once tamaños de texto, colores con nombre y componentes comunes. Después subí el contraste de bordes, textos y estados.',
+      nota: 'La CEO quería algo elegante y acorde con la empresa, así que partí de los azules de su marca. Las tres interfaces comparten un único sistema en Figma y en código: una sola tipografía, once tamaños de texto, colores con nombre y componentes comunes. Después subí el contraste de bordes, textos y estados. La web y el Instagram usan el mismo azul marino, con Plus Jakarta Sans y la cursiva Instrument Serif para la palabra destacada.',
       colores: [
         { nombre: 'Fondo', hex: '#EEF4FB' },
         { nombre: 'Suave', hex: '#E4F0FD' },
@@ -1551,6 +1555,8 @@ export const expedientes: Record<string, Expediente> = {
       'El cliente sigue su servicio y pide cambios desde su portal.',
       'El manual se consulta desde el móvil, en vez de buscar en un PDF.',
       'La factura sale de las horas de los servicios, sin pasar los datos a mano.',
+      'Los clientes piden presupuesto desde massolis.com, publicada y en uso.',
+      'La marca es la misma en la web, en Instagram y en la app.',
     ],
     ia: {
       intro: 'Usé agentes de IA como herramienta para pasar antes del diseño a un prototipo que funciona. Las decisiones fueron mías: qué construir, cómo debía comportarse y qué había que corregir.',

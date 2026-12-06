@@ -161,7 +161,7 @@ export const en: Textos = {
       alt: 'The MASSolisapp dashboard on a laptop and the professional’s app on a phone',
       numero: '01',
       nombre: 'MASSolisapp',
-      descripcion: 'Service management platform',
+      descripcion: 'Management platform, website and brand',
       to: `${paths.casos}/massolis`,
       nota: ['The whole team,', 'on one screen.'],
     },
@@ -300,10 +300,10 @@ export const en: Textos = {
   casos: [
     {
       id: 'massolis',
-      categoria: 'Management platform · Web dashboard, app and client portal',
+      categoria: 'Management platform and digital presence · Dashboard, app, portal, website and brand',
       descripcion:
-        'UX/UI for an operations tool for Massoluciones: a web dashboard to organise services, the calendar and the team, an app for each professional to manage their day with tasks, photos and the digital manual, a client portal and billing.',
-      claves: ['Research from operations', 'Dashboard, app and client portal', 'Prototype with AI agents'],
+        'UX/UI for an operations tool for Massoluciones: a web dashboard to organise services, the calendar and the team, an app for each professional to manage their day with tasks, photos and the digital manual, a client portal and billing. For the same company, under its MASSolis brand, I also designed the logo, the massolis.com website and the Instagram account.',
+      claves: ['Research from operations', 'Dashboard, app and client portal', 'Logo, website and Instagram'],
       nota: ['The whole team,', 'on one screen.'],
     },
     {
@@ -1076,22 +1076,22 @@ export const en: Textos = {
       },
     },
     massolis: {
-      categoria: 'Management platform · Web dashboard, app and client portal',
-      lead: 'UX/UI for an operations platform for a cleaning and maintenance company, with three products on the same data: a dashboard for the office, an app for the professionals and a portal for clients.',
+      categoria: 'Management platform and digital presence · Dashboard, app, portal, website and brand',
+      lead: 'UX/UI for an operations platform for a cleaning and maintenance company, with three products on the same data: a dashboard for the office, an app for the professionals and a portal for clients. For the same company I also designed its digital presence: the logo, the massolis.com website and the Instagram account.',
       ficha: [
         { k: 'Client', v: 'Massoluciones · commissioned directly by its CEO' },
         { k: 'My role', v: 'Research, UX, UI design, testing and prototype; also the logo, the website and Instagram' },
         { k: 'Team', v: 'Two people: design (me) and backend development' },
-        { k: 'Context', v: 'Real project · 2026–present · backend in development' },
-        { k: 'Tools', v: 'Figma · AI agents · React · TypeScript' },
+        { k: 'Context', v: 'Real project · 2026–present · website live; app backend in development' },
+        { k: 'Tools', v: 'Figma · AI agents · React · TypeScript · HTML and CSS' },
       ],
       prototipo: '/prototipos/massolis/index.html',
       resumen: {
         problema: 'Ten professionals and the office ran everything on a Drive Excel sheet and WhatsApp: schedules with errors, and photos and incidents lost among messages.',
-        papel: 'I did the research, UX, UI, testing and prototype; someone else is building the backend.',
-        decision: 'Three products on the same data, with the app built for mobile: closing a service requires the “after” photo.',
+        papel: 'I did the research, UX, UI, testing and prototype; someone else is building the backend. I also designed the brand’s logo, website and Instagram.',
+        decision: 'Three products on the same data, with the app built for mobile: closing a service requires the “after” photo. And one brand, from the website to the client portal.',
       },
-      resultado: 'A working prototype that brings the schedule, photos and incidents together in one place, instead of Excel and WhatsApp. The backend is still in development.',
+      resultado: 'A working prototype that brings the schedule, photos and incidents together in one place, instead of Excel and WhatsApp. The backend is still in development. The massolis.com website has been live and in use since November 2026.',
       reto: {
         titulo: 'Context and challenge',
         texto: [
@@ -1306,7 +1306,7 @@ export const en: Textos = {
       },
       cambios: {
         titulo: 'Design decisions',
-        nota: 'Every problem from the research called for a decision. These are the most important ones; flip through the tabs.',
+        nota: 'Every problem from the research called for a decision; on the website, so did every review with the company. These are the most important ones; flip through the tabs.',
         items: [
           { tab: 'Schedule', antes: 'A shared Excel sheet each person edited their own way: changed formats and mistakes.', despues: 'One calendar in the dashboard. Each professional sees their day in the app, with nothing to break.' },
           { tab: 'Mobile', antes: 'The Drive Excel sheet wasn’t designed for phones, which is where they work.', despues: 'An app built for phones: big buttons, five tabs at the bottom and what’s urgent at the top.' },
@@ -1315,11 +1315,15 @@ export const en: Textos = {
           { tab: 'Incidents', antes: 'They were reported on WhatsApp, mixed up with everything else.', despues: 'With type, description and photo, linked to the service, and the office replies in the same thread.' },
           { tab: 'Closing', antes: 'When finished, the service went straight to “Completed”.', despues: 'Two-step closing: the professional finishes and the office reviews the evidence and approves it.' },
           { tab: 'Billing', antes: 'Invoices were prepared separately, in an Excel template.', despues: 'They come from the hours of completed services, and what’s already billed can’t be charged twice.' },
+          { tab: 'Web: home', antes: 'Early versions with a grey veil over the photo and people cleaning.', despues: 'A clean room with no people, the text on navy blue and the logo’s sparkles shining.' },
+          { tab: 'Web: quote', antes: 'The long quote form, visible from the start.', despues: 'It opens in a window when you tap “Get a quote”; the page keeps three steps and a button.' },
+          { tab: 'Web: FAQs', antes: 'A first set of FAQs that was too generic.', despues: 'Ten specific questions taken from the company’s manual, with a topic filter.' },
+          { tab: 'Symbol', antes: 'A decorative circle that said nothing about the company.', despues: 'The logo’s infinity is drawn by a sparkle and then the star appears: balance with the environment.' },
         ],
       },
       estilo: {
         titulo: 'Suave design system',
-        nota: 'The CEO wanted something elegant and in keeping with the company, so I started from the blues of its brand. All three interfaces share one system in Figma and in code: a single typeface, eleven text sizes, named colours and common components. I then raised the contrast of borders, text and statuses.',
+        nota: 'The CEO wanted something elegant and in keeping with the company, so I started from the blues of its brand. All three interfaces share one system in Figma and in code: a single typeface, eleven text sizes, named colours and common components. I then raised the contrast of borders, text and statuses. The website and Instagram use the same navy blue, with Plus Jakarta Sans and the Instrument Serif italic for the highlighted word.',
         colores: [
           { nombre: 'Background', hex: '#EEF4FB' },
           { nombre: 'Soft', hex: '#E4F0FD' },
@@ -1355,6 +1359,8 @@ export const en: Textos = {
         'Clients follow their service and ask for changes from their portal.',
         'The manual is consulted on the phone instead of searching a PDF.',
         'Invoices come from the service hours, with no data copied by hand.',
+        'Clients ask for a quote on massolis.com, live and in use.',
+        'The brand is the same on the website, on Instagram and in the app.',
       ],
       ia: {
         intro: 'I used AI agents as a tool to get from design to a working prototype sooner. The decisions were mine: what to build, how it should behave and what needed fixing.',
