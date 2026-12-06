@@ -5,7 +5,7 @@ import { PageShell } from '../ds/layouts/PageShell'
 import { Fichas, Huellas, type Ficha } from '../ds/organisms/Archivo'
 import { CatPaw } from '../ds/molecules/CatPaw'
 import { Contrastes, Lamina, LaminaPestanas } from '../ds/organisms/Diagramas'
-import type { Diagrama } from '../textos/es'
+import type { Diagrama, Expediente as Exp } from '../textos/es'
 import { Encuesta } from '../ds/organisms/Encuesta'
 import { Garabatos } from '../ds/organisms/Garabatos'
 import { MarcoMovil, MarcoPortatil } from '../ds/atoms/Marcos'
@@ -459,9 +459,11 @@ export function Expediente({ id }: { id: string }) {
   }))
 
   // Con textos largos (tres líneas) la ficha crece para que el frente de la carpeta no los tape
-  const largo = Math.max(...e.cambios.items.map(it => Math.max(it.antes.length, it.despues.length)))
-  const altoCambios = largo > 85 ? '15em' : '13.5em'
-  const cambios: Ficha[] = e.cambios.items.map(it => ({
+  type Decision = Exp['cambios']['items'][number]
+  const altoDe = (items: Decision[]) =>
+    Math.max(...items.map(it => Math.max(it.antes.length, it.despues.length))) > 85 ? '15em' : '13.5em'
+  const fichasDe = (items: Decision[]): Ficha[] =>
+    items.map(it => ({
     id: it.tab,
     label: it.tab,
     tab: <span className={a.tabGrupo}>{it.tab}</span>,
@@ -481,6 +483,22 @@ export function Expediente({ id }: { id: string }) {
       </div>
     ),
   }))
+  const carpeta = (c: Exp['cambios']) => (
+    <div className={s.conNota}>
+      <div className={`${s.carpeta} ${s.carpetaCambios}`} data-revela>
+        <Fichas variante="carpeta" fichas={fichasDe(c.items)} alto={altoDe(c.items)}>
+          <span className={a.etiqueta}>
+            <span className={a.etiquetaTit}>{t.carpetaCambios}</span>
+          </span>
+          <span className={a.boton} />
+          <span className={a.cordon} />
+        </Fichas>
+      </div>
+      <Nota giro={2.5} className={s.notaLado}>
+        <p className={s.postitTit}>{c.nota}</p>
+      </Nota>
+    </div>
+  )
 
   // Versión web (portátiles): antes o después de los pasos móviles, según el caso
   const web = sol.web && (
@@ -855,20 +873,16 @@ export function Expediente({ id }: { id: string }) {
               </Nota>
             </div>
           ) : (
-            <div className={s.conNota}>
-              <div className={`${s.carpeta} ${s.carpetaCambios}`} data-revela>
-                <Fichas variante="carpeta" fichas={cambios} alto={altoCambios}>
-                  <span className={a.etiqueta}>
-                    <span className={a.etiquetaTit}>{t.carpetaCambios}</span>
-                  </span>
-                  <span className={a.boton} />
-                  <span className={a.cordon} />
-                </Fichas>
-              </div>
-              <Nota giro={2.5} className={s.notaLado}>
-                <p className={s.postitTit}>{e.cambios.nota}</p>
-              </Nota>
-            </div>
+            carpeta(e.cambios)
+          )}
+
+          {e.cambiosWeb && (
+            <>
+              <h3 className={s.subtitulo} data-revela>
+                {e.cambiosWeb.titulo}
+              </h3>
+              {carpeta(e.cambiosWeb)}
+            </>
           )}
 
           {e.seo && (

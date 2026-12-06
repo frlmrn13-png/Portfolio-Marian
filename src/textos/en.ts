@@ -1306,7 +1306,7 @@ export const en: Textos = {
       },
       cambios: {
         titulo: 'Design decisions',
-        nota: 'Every problem from the research called for a decision; on the website, so did every review with the company. These are the most important ones; flip through the tabs.',
+        nota: 'Every problem from the research called for a decision. These are the most important ones; flip through the tabs.',
         items: [
           { tab: 'Schedule', antes: 'A shared Excel sheet each person edited their own way: changed formats and mistakes.', despues: 'One calendar in the dashboard. Each professional sees their day in the app, with nothing to break.' },
           { tab: 'Mobile', antes: 'The Drive Excel sheet wasn’t designed for phones, which is where they work.', despues: 'An app built for phones: big buttons, five tabs at the bottom and what’s urgent at the top.' },
@@ -1315,9 +1315,15 @@ export const en: Textos = {
           { tab: 'Incidents', antes: 'They were reported on WhatsApp, mixed up with everything else.', despues: 'With type, description and photo, linked to the service, and the office replies in the same thread.' },
           { tab: 'Closing', antes: 'When finished, the service went straight to “Completed”.', despues: 'Two-step closing: the professional finishes and the office reviews the evidence and approves it.' },
           { tab: 'Billing', antes: 'Invoices were prepared separately, in an Excel template.', despues: 'They come from the hours of completed services, and what’s already billed can’t be charged twice.' },
-          { tab: 'Web: home', antes: 'Early versions with a grey veil over the photo and people cleaning.', despues: 'A clean room with no people, the text on navy blue and the logo’s sparkles shining.' },
-          { tab: 'Web: quote', antes: 'The long quote form, visible from the start.', despues: 'It opens in a window when you tap “Get a quote”; the page keeps three steps and a button.' },
-          { tab: 'Web: FAQs', antes: 'A first set of FAQs that was too generic.', despues: 'Ten specific questions taken from the company’s manual, with a topic filter.' },
+        ],
+      },
+      cambiosWeb: {
+        titulo: 'Website design decisions',
+        nota: 'They came out of every review with the company. Flip through the tabs.',
+        items: [
+          { tab: 'Home', antes: 'Early versions with a grey veil over the photo and people cleaning.', despues: 'A clean room with no people, the text on navy blue and the logo’s sparkles shining.' },
+          { tab: 'Quote', antes: 'The long quote form, visible from the start.', despues: 'It opens in a window when you tap “Get a quote”; the page keeps three steps and a button.' },
+          { tab: 'FAQs', antes: 'A first set of FAQs that was too generic.', despues: 'Ten specific questions taken from the company’s manual, with a topic filter.' },
           { tab: 'Symbol', antes: 'A decorative circle that said nothing about the company.', despues: 'The logo’s infinity is drawn by a sparkle and then the star appears: balance with the environment.' },
         ],
       },

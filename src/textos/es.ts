@@ -697,6 +697,8 @@ export type Expediente = {
     }
   }
   cambios: { titulo: string; nota: string; items: { tab: string; antes: string; despues: string }[] }
+  /** Otra carpeta de decisiones, para una segunda pieza del caso (la web de MASSolis) */
+  cambiosWeb?: { titulo: string; nota: string; items: { tab: string; antes: string; despues: string }[] }
   /** SEO del prototipo: etiquetas reales del HTML */
   seo?: { titulo: string; nota: string; codigo: string[]; puntos: string[] }
   /** Logo diseñado por Marian (Oh My Cat!) */
@@ -1502,7 +1504,7 @@ export const expedientes: Record<string, Expediente> = {
     },
     cambios: {
       titulo: 'Decisiones de diseño',
-      nota: 'Cada problema de la investigación pedía una decisión; en la web, también cada revisión con la empresa. Estas son las más importantes; pasa las pestañas.',
+      nota: 'Cada problema de la investigación pedía una decisión. Estas son las más importantes; pasa las pestañas.',
       items: [
         { tab: 'Horario', antes: 'Un Excel compartido que cada una editaba a su manera: formatos cambiados y errores.', despues: 'Una sola agenda en el panel. Cada profesional ve su día en la app, sin poder romper nada.' },
         { tab: 'Móvil', antes: 'El Excel de Drive no estaba pensado para el móvil, que es donde trabajan.', despues: 'App hecha para el móvil: botones grandes, cinco pestañas abajo y lo urgente arriba.' },
@@ -1511,9 +1513,15 @@ export const expedientes: Record<string, Expediente> = {
         { tab: 'Incidencias', antes: 'Se contaban por WhatsApp, mezcladas con todo.', despues: 'Con tipo, descripción y foto, unidas al servicio, y la oficina responde en la misma conversación.' },
         { tab: 'Cierre', antes: 'Al finalizar, el servicio pasaba directamente a «Completado».', despues: 'Cierre en dos pasos: la profesional finaliza y la oficina revisa las evidencias y lo valida.' },
         { tab: 'Facturación', antes: 'La factura se preparaba aparte, en una plantilla de Excel.', despues: 'Sale de las horas de los servicios completados, y lo ya facturado no se puede cobrar dos veces.' },
-        { tab: 'Web: portada', antes: 'Primeras versiones con un velo gris sobre la foto y personas limpiando.', despues: 'Una estancia limpia, sin personas, con el texto sobre azul marino y las estrellas del logo brillando.' },
-        { tab: 'Web: contacto', antes: 'El formulario de presupuesto, largo, a la vista desde el principio.', despues: 'Se abre en una ventana al pulsar «Pide presupuesto»; en la página quedan tres pasos y un botón.' },
-        { tab: 'Web: preguntas', antes: 'Una primera versión de preguntas frecuentes demasiado genérica.', despues: 'Diez preguntas concretas sacadas del manual de la empresa, con filtro por tema.' },
+      ],
+    },
+    cambiosWeb: {
+      titulo: 'Decisiones de diseño de la web',
+      nota: 'Salieron de cada revisión con la empresa. Pasa las pestañas.',
+      items: [
+        { tab: 'Portada', antes: 'Primeras versiones con un velo gris sobre la foto y personas limpiando.', despues: 'Una estancia limpia, sin personas, con el texto sobre azul marino y las estrellas del logo brillando.' },
+        { tab: 'Presupuesto', antes: 'El formulario de presupuesto, largo, a la vista desde el principio.', despues: 'Se abre en una ventana al pulsar «Pide presupuesto»; en la página quedan tres pasos y un botón.' },
+        { tab: 'Preguntas', antes: 'Una primera versión de preguntas frecuentes demasiado genérica.', despues: 'Diez preguntas concretas sacadas del manual de la empresa, con filtro por tema.' },
         { tab: 'Símbolo', antes: 'Un círculo decorativo que no contaba nada de la empresa.', despues: 'El infinito del logo se dibuja con un destello y aparece la estrella: equilibrio con el medio ambiente.' },
       ],
     },
