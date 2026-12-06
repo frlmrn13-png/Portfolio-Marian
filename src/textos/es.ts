@@ -676,6 +676,14 @@ export type Expediente = {
     webDespues?: boolean
     /** Dónde se prueba el prototipo en vivo en pantallas anchas */
     probarEn?: 'movil' | 'portatil'
+    /** Lo que hizo Marian además del producto: web, logo y redes (MASSolis) */
+    presencia?: {
+      titulo: string
+      nota: string
+      web: { titulo: string; texto: string; url: string; enlace: string; portatil: string; movil: string }
+      logo: { titulo: string; texto: string; img: string }
+      instagram: { titulo: string; texto: string; url: string; enlace: string; posts: string[] }
+    }
     /** Encuesta sobre el prototipo */
     encuesta?: TextosEncuesta
     /** Realidad aumentada: pasos del prototipo y lo explorado en Figma */
@@ -1268,7 +1276,7 @@ export const expedientes: Record<string, Expediente> = {
     lead: 'UX/UI de una plataforma de operaciones para una empresa de limpieza y mantenimiento, con tres productos sobre los mismos datos: un panel para la oficina, una app para las profesionales y un portal para el cliente.',
     ficha: [
       { k: 'Cliente', v: 'Massoluciones · encargo directo de su CEO' },
-      { k: 'Mi rol', v: 'Research, UX, diseño UI, testing y prototipo' },
+      { k: 'Mi rol', v: 'Research, UX, diseño UI, testing y prototipo; también el logo, la web y el Instagram' },
       { k: 'Equipo', v: 'Dos personas: diseño (yo) y desarrollo backend' },
       { k: 'Contexto', v: 'Proyecto real · 2026–actualidad · backend en desarrollo' },
       { k: 'Herramientas', v: 'Figma · Agentes de IA · React · TypeScript' },
@@ -1467,6 +1475,30 @@ export const expedientes: Record<string, Expediente> = {
         ],
       },
       probarEn: 'portatil',
+      presencia: {
+        titulo: 'Además: la presencia digital de MASSolis',
+        nota: 'Para la misma empresa, con su marca MASSolis, diseñé también el logo, la web y el Instagram. Comparten el azul marino, la tipografía y el símbolo del infinito, así que el cliente reconoce la marca desde la primera búsqueda en Google hasta el portal del cliente.',
+        web: {
+          titulo: 'La web · massolis.com',
+          texto: 'Para pedir presupuesto en pocos pasos: los planes con su código del manual, el método MASS, opiniones y preguntas frecuentes. Con sistema de diseño propio y auditoría de accesibilidad WCAG 2.2 AA. Publicada y en uso desde noviembre de 2026.',
+          url: 'https://massolis.com',
+          enlace: 'Visitar massolis.com',
+          portatil: 'presencia-web',
+          movil: 'presencia-movil',
+        },
+        logo: {
+          titulo: 'El logo',
+          texto: 'Un infinito que dibuja la M de MASS y una estrella de limpio: el equilibrio entre cuidar la casa y el medio ambiente, una y otra vez.',
+          img: 'logo-massolis.svg',
+        },
+        instagram: {
+          titulo: 'Instagram · @massolis.sevilla',
+          texto: 'Carruseles con la misma marca: los planes, el antes y el después de limpiezas reales, consejos de temporada y el método MASS.',
+          url: 'https://www.instagram.com/massolis.sevilla/',
+          enlace: 'Ver @massolis.sevilla',
+          posts: ['ig-planes', 'ig-antes', 'ig-simbolo', 'ig-rincones', 'ig-quimicos', 'ig-metodo'],
+        },
+      },
     },
     cambios: {
       titulo: 'Decisiones de diseño',
@@ -1532,6 +1564,15 @@ export const expedientes: Record<string, Expediente> = {
       ],
     },
     alt: {
+      'presencia-web': 'Web de MASSolis en un portátil: portada «Espacios limpios, vida más sana» sobre un salón recién limpio',
+      'presencia-movil': 'La misma portada de la web de MASSolis en el móvil',
+      'logo-massolis.svg': 'Logo de MASSolis: un infinito azul marino que forma una M, con una estrella',
+      'ig-planes': 'Publicación de Instagram: «Tú eliges el plan; nosotros nos adaptamos», con los planes M, MA, MAS y MASS',
+      'ig-antes': 'Publicación de Instagram: «Mira la diferencia», el antes y el después de un colchón',
+      'ig-simbolo': 'Publicación de Instagram: el símbolo del infinito y «Limpiar no tiene por qué dañar el planeta»',
+      'ig-rincones': 'Publicación de Instagram: «3 rincones que no puedes olvidar» antes de las fiestas',
+      'ig-quimicos': 'Publicación de Instagram: «Más limpio. Menos químicos.»',
+      'ig-metodo': 'Publicación de Instagram: «Lo que inspira nuestro método»',
     manual: 'App: centro de conocimiento con buscador, MASS IA y categorías del manual',
     ficha: 'App: ficha del código 03MAS con tiempos, materiales y tareas',
     massia: 'App: asistente MASS IA con preguntas sugeridas sobre el manual',

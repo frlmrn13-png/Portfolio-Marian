@@ -1260,6 +1260,69 @@
   stroke-linejoin: round;
 }
 
+/* ——— Presencia digital (MASSolis): el logo en una copia y las publicaciones de Instagram ——— */
+.marca {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  grid-template-areas:
+    'logo posts'
+    'ig posts';
+  grid-template-rows: auto 1fr;
+  gap: clamp(36px, 5vw, 56px) clamp(36px, 5vw, 70px);
+  align-items: start;
+  margin-top: 60px;
+}
+
+.marcaLogo {
+  grid-area: logo;
+  max-width: 380px;
+  justify-self: center;
+}
+
+.marcaLogo img {
+  padding: 34px 26px;
+  background: var(--polaroid);
+}
+
+.marcaInstagram {
+  grid-area: ig;
+  display: grid;
+  gap: 30px;
+  justify-items: start;
+}
+
+.posts {
+  grid-area: posts;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.posts .copia {
+  padding: 6px 6px 8px;
+}
+
+@media (max-width: 899px) {
+  .marca {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'logo' 'posts' 'ig';
+    grid-template-rows: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .posts {
+    gap: 12px;
+  }
+  .posts .copia {
+    padding: 4px 4px 5px;
+  }
+}
+
 /* ——— Diagramas propios ——— */
 .diagramas {
   display: grid;

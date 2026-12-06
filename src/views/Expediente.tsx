@@ -20,9 +20,11 @@ import p from '../ds/layouts/PageShell.module.css'
 import s from './Expediente.module.css'
 
 /** Pantallas de cada caso (capturas del prototipo real), por clave. */
-const pantallas = import.meta.glob<string>('../assets/casos/*/{pant,logo}-*.webp', { eager: true, import: 'default' })
+const pantallas = import.meta.glob<string>('../assets/casos/*/{pant,logo}-*.{webp,svg}', { eager: true, import: 'default' })
 const pantalla = (caso: string, k: string) =>
-  pantallas[`../assets/casos/${caso}/${k.startsWith('logo-') ? k : `pant-${k}`}.webp`]
+  k.endsWith('.svg')
+    ? pantallas[`../assets/casos/${caso}/${k}`]
+    : pantallas[`../assets/casos/${caso}/${k.startsWith('logo-') ? k : `pant-${k}`}.webp`]
 
 /** Las piezas aparecen al llegar a ellas al bajar (se deslizan un poco y se asientan). */
 function useRevela() {
@@ -393,6 +395,7 @@ export function Expediente({ id }: { id: string }) {
   const img = (k: string) => pantalla(id, k)
   const inv = e.investigacion
   const sol = e.solucion
+  const pr = sol.presencia
 
   const orden = casos.map(c => c.id)
   // Casos vecinos, en el orden de la carpeta: su expediente si lo tiene, si no su ficha
@@ -751,6 +754,60 @@ export function Expediente({ id }: { id: string }) {
           </div>
 
           {sol.encuesta && <Encuesta t={sol.encuesta} proyecto={card.nombre} />}
+
+          {/* Lo que hizo además del producto: web, logo e Instagram (MASSolis) */}
+          {pr && (
+            <>
+              <h3 className={s.subtitulo} data-revela>
+                {pr.titulo}
+              </h3>
+              <div className={s.nota} data-revela style={{ maxWidth: '44em', marginBottom: 44 }}>
+                <p>{pr.nota}</p>
+              </div>
+              <div className={`${s.probarZona} ${s.probarAncho}`}>
+                <div className={s.mockupPortatil} data-revela>
+                  <Portatil src={img(pr.web.portatil)} alt={alt(pr.web.portatil)} />
+                  <Movil src={img(pr.web.movil)} alt={alt(pr.web.movil)} giro={-3} className={s.movilDelante} />
+                </div>
+                <div className={s.lado}>
+                  <Nota giro={-2} className={s.notaLado}>
+                    <p className={s.postitTit}>{pr.web.titulo}</p>
+                    <p className={s.postitNota}>{pr.web.texto}</p>
+                  </Nota>
+                  <a className={s.completa} href={pr.web.url} target="_blank" rel="noopener noreferrer">
+                    {pr.web.enlace}
+                    <Icono nombre="externo" />
+                  </a>
+                </div>
+              </div>
+              <div className={s.marca}>
+                <figure className={`${s.copia} ${s.marcaLogo}`} data-revela style={{ rotate: '-1.5deg' }}>
+                  <span className={`${p.tape} ${s.cinta}`} />
+                  <img {...carga(false)} src={img(pr.logo.img)} alt={alt(pr.logo.img)} />
+                  <figcaption className={s.pie}>
+                    <strong>{pr.logo.titulo}.</strong> {pr.logo.texto}
+                  </figcaption>
+                </figure>
+                <ul className={s.posts} aria-label={pr.instagram.titulo}>
+                  {pr.instagram.posts.map((k, i) => (
+                    <li key={k} className={s.copia} data-revela style={{ rotate: `${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg` }}>
+                      <img {...carga(false)} src={img(k)} alt={alt(k)} />
+                    </li>
+                  ))}
+                </ul>
+                <div className={s.marcaInstagram}>
+                  <Nota giro={1.5} className={s.notaLado}>
+                    <p className={s.postitTit}>{pr.instagram.titulo}</p>
+                    <p className={s.postitNota}>{pr.instagram.texto}</p>
+                  </Nota>
+                  <a className={s.completa} href={pr.instagram.url} target="_blank" rel="noopener noreferrer">
+                    {pr.instagram.enlace}
+                    <Icono nombre="externo" />
+                  </a>
+                </div>
+              </div>
+            </>
+          )}
 
           <section className={s.ia} data-revela aria-labelledby="ia">
             <svg className={s.iaIcono} viewBox="0 0 24 24" aria-hidden="true">
