@@ -1289,7 +1289,7 @@ export const expedientes: Record<string, Expediente> = {
       papel: 'Hice el research, la UX, la UI, el testing y el prototipo; otra persona desarrolla el backend. Diseñé también el logo, la web y el Instagram de la marca.',
       decision: 'Tres productos sobre los mismos datos, con la app pensada para el móvil: cerrar un servicio exige la foto del después. Y una sola marca, de la web al portal del cliente.',
     },
-    resultado: 'Un prototipo funcional que reúne el horario, las fotos y las incidencias en un solo sitio, en lugar de Excel y WhatsApp. El backend sigue en desarrollo. La web massolis.com está publicada y en uso desde noviembre de 2026.',
+    resultado: 'Un prototipo funcional que sustituye el Excel y WhatsApp, con el backend en desarrollo, y una presencia digital ya en uso: massolis.com, el logo y el Instagram.',
     reto: {
       titulo: 'Contexto y reto',
       texto: [
@@ -1553,18 +1553,12 @@ export const expedientes: Record<string, Expediente> = {
     ],
     probado: [],
     resuelve: [
-      'El horario deja el Excel: una sola agenda, sin formatos rotos ni errores.',
-      'Está pensada para el móvil, que es donde trabajan las profesionales.',
-      'Ya no hay que acordarse de rellenar el horario: el fichaje lo registra solo.',
-      'Las fotos del antes y del después se quedan en cada servicio, no en el chat.',
-      'Las incidencias llegan con foto y unidas a su servicio.',
-      'Los códigos del manual y sus tareas van dentro de cada servicio.',
-      'La CEO lo ve todo en un panel, sin buscar en Drive ni en WhatsApp.',
-      'El cliente sigue su servicio y pide cambios desde su portal.',
-      'El manual se consulta desde el móvil, en vez de buscar en un PDF.',
-      'La factura sale de las horas de los servicios, sin pasar los datos a mano.',
-      'Los clientes piden presupuesto desde massolis.com, publicada y en uso.',
-      'La marca es la misma en la web, en Instagram y en la app.',
+      'Un solo horario y un panel para la CEO: adiós al Excel de Drive y a WhatsApp.',
+      'Una app pensada para el móvil, donde trabajan las profesionales; el fichaje registra la jornada.',
+      'Fotos, incidencias y tareas del manual dentro de cada servicio, no en el chat.',
+      'El cliente sigue su servicio desde su portal, y la factura sale de las horas.',
+      'Los clientes piden presupuesto en massolis.com, publicada y en uso.',
+      'Una sola marca en la web, en Instagram y en la app.',
     ],
     ia: {
       intro: 'Usé agentes de IA como herramienta para pasar antes del diseño a un prototipo que funciona. Las decisiones fueron mías: qué construir, cómo debía comportarse y qué había que corregir.',

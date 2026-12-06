@@ -1091,7 +1091,7 @@ export const en: Textos = {
         papel: 'I did the research, UX, UI, testing and prototype; someone else is building the backend. I also designed the brand’s logo, website and Instagram.',
         decision: 'Three products on the same data, with the app built for mobile: closing a service requires the “after” photo. And one brand, from the website to the client portal.',
       },
-      resultado: 'A working prototype that brings the schedule, photos and incidents together in one place, instead of Excel and WhatsApp. The backend is still in development. The massolis.com website has been live and in use since November 2026.',
+      resultado: 'A working prototype that replaces Excel and WhatsApp, with the backend in development, and a digital presence already in use: massolis.com, the logo and Instagram.',
       reto: {
         titulo: 'Context and challenge',
         texto: [
@@ -1355,18 +1355,12 @@ export const en: Textos = {
       ],
       probado: [],
       resuelve: [
-        'The schedule leaves Excel behind: one calendar, no broken formats or mistakes.',
-        'It’s designed for phones, which is where the professionals work.',
-        'No more remembering to fill in the schedule: clocking in records it.',
-        'Before and after photos stay with each service, not in the chat.',
-        'Incidents arrive with a photo and linked to their service.',
-        'The manual’s codes and their tasks are inside each service.',
-        'The CEO sees everything in one dashboard, without searching Drive or WhatsApp.',
-        'Clients follow their service and ask for changes from their portal.',
-        'The manual is consulted on the phone instead of searching a PDF.',
-        'Invoices come from the service hours, with no data copied by hand.',
+        'One schedule and one dashboard for the CEO: goodbye to the Drive Excel sheet and WhatsApp.',
+        'An app built for phones, where the professionals work; clocking in records the day.',
+        'Photos, incidents and manual tasks inside each service, not in the chat.',
+        'Clients follow their service in their portal, and invoices come from the hours.',
         'Clients ask for a quote on massolis.com, live and in use.',
-        'The brand is the same on the website, on Instagram and in the app.',
+        'One brand on the website, on Instagram and in the app.',
       ],
       ia: {
         intro: 'I used AI agents as a tool to get from design to a working prototype sooner. The decisions were mine: what to build, how it should behave and what needed fixing.',
