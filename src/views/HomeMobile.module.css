@@ -343,3 +343,17 @@
     animation: none;
   }
 }
+
+/* Gafas de laboratorio sobre la mesa, antes del pie */
+.laboratorio {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  margin: 56px 0 120px;
+}
+
+.gafas {
+  position: relative;
+  width: min(58vw, 230px);
+}

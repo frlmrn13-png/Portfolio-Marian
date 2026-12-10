@@ -25,18 +25,20 @@ export const urlDe = (ruta: string, en = enIngles()) => (en ? (ruta === '/' ? '/
 /** Dirección de un archivo de public (prototipos, PDF): sin servidor, se abre desde esa carpeta. */
 export const urlPublica = (url: string) => (modoArchivo ? `public${url}` : url)
 
-export type PageName = 'inicio' | 'sobre-mi' | 'casos' | 'contacto'
+export type PageName = 'inicio' | 'sobre-mi' | 'casos' | 'contacto' | 'laboratorio'
 
 export const paths: Record<PageName, string> = {
   inicio: '/',
   'sobre-mi': '/sobre-mi',
   casos: '/casos',
   contacto: '/contacto',
+  laboratorio: '/laboratorio',
 }
 
 export function matchPage(pathname: string): PageName {
   const clean = pathname.replace(/\/+$/, '') || '/'
   if (clean.startsWith(paths.casos + '/')) return 'casos'
+  if (clean.startsWith(paths.laboratorio + '/')) return 'laboratorio'
   const found = (Object.keys(paths) as PageName[]).find(name => paths[name] === clean)
   return found ?? 'inicio'
 }
@@ -46,6 +48,18 @@ export const expedienteHref = (id: string) => `${paths.casos}/${id}/expediente`
 
 export function matchExpediente(pathname: string): string | undefined {
   return pathname.replace(/\/+$/, '').match(/^\/casos\/([\w-]+)\/expediente$/)?.[1]
+}
+
+/** Experimentos del laboratorio, con su informe en /laboratorio/<id> */
+export const EXPERIMENTOS = ['path6', 'socio', 'desinfo'] as const
+export type IdExperimento = (typeof EXPERIMENTOS)[number]
+export const informeHref = (id: IdExperimento) => `${paths.laboratorio}/${id}`
+
+/** Informe abierto: /laboratorio/<id>, o el antiguo expediente de Path 6 (/casos/path6/expediente). */
+export function matchInforme(pathname: string): IdExperimento | undefined {
+  const limpio = pathname.replace(/\/+$/, '')
+  const id = limpio.match(/^\/laboratorio\/([\w-]+)$/)?.[1] ?? (limpio === '/casos/path6/expediente' ? 'path6' : undefined)
+  return EXPERIMENTOS.find(e => e === id)
 }
 
 /** Caso abierto en /casos/<id>, si lo hay. */

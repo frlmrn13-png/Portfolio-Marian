@@ -85,15 +85,51 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://marian-portfolio-mu.vercel.app/contacto" />
   </url>
   <url>
-    <loc>https://marian-portfolio-mu.vercel.app/casos/path6/expediente</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://marian-portfolio-mu.vercel.app/casos/path6/expediente" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://marian-portfolio-mu.vercel.app/en/casos/path6/expediente" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marian-portfolio-mu.vercel.app/casos/path6/expediente" />
+    <loc>https://marian-portfolio-mu.vercel.app/laboratorio</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marian-portfolio-mu.vercel.app/laboratorio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marian-portfolio-mu.vercel.app/en/laboratorio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marian-portfolio-mu.vercel.app/laboratorio" />
   </url>
   <url>
-    <loc>https://marian-portfolio-mu.vercel.app/en/casos/path6/expediente</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://marian-portfolio-mu.vercel.app/casos/path6/expediente" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://marian-portfolio-mu.vercel.app/en/casos/path6/expediente" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marian-portfolio-mu.vercel.app/casos/path6/expediente" />
+    <loc>https://marian-portfolio-mu.vercel.app/en/laboratorio</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marian-portfolio-mu.vercel.app/laboratorio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marian-portfolio-mu.vercel.app/en/laboratorio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marian-portfolio-mu.vercel.app/laboratorio" />
+  </url>
+  <url>
+    <loc>https://marian-portfolio-mu.vercel.app/laboratorio/path6</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marian-portfolio-mu.vercel.app/laboratorio/path6" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marian-portfolio-mu.vercel.app/en/laboratorio/path6" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marian-portfolio-mu.vercel.app/laboratorio/path6" />
+  </url>
+  <url>
+    <loc>https://marian-portfolio-mu.vercel.app/en/laboratorio/path6</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marian-portfolio-mu.vercel.app/laboratorio/path6" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marian-portfolio-mu.vercel.app/en/laboratorio/path6" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marian-portfolio-mu.vercel.app/laboratorio/path6" />
+  </url>
+  <url>
+    <loc>https://marian-portfolio-mu.vercel.app/laboratorio/socio</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marian-portfolio-mu.vercel.app/laboratorio/socio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marian-portfolio-mu.vercel.app/en/laboratorio/socio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marian-portfolio-mu.vercel.app/laboratorio/socio" />
+  </url>
+  <url>
+    <loc>https://marian-portfolio-mu.vercel.app/en/laboratorio/socio</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marian-portfolio-mu.vercel.app/laboratorio/socio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marian-portfolio-mu.vercel.app/en/laboratorio/socio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marian-portfolio-mu.vercel.app/laboratorio/socio" />
+  </url>
+  <url>
+    <loc>https://marian-portfolio-mu.vercel.app/laboratorio/desinfo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marian-portfolio-mu.vercel.app/laboratorio/desinfo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marian-portfolio-mu.vercel.app/en/laboratorio/desinfo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marian-portfolio-mu.vercel.app/laboratorio/desinfo" />
+  </url>
+  <url>
+    <loc>https://marian-portfolio-mu.vercel.app/en/laboratorio/desinfo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marian-portfolio-mu.vercel.app/laboratorio/desinfo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marian-portfolio-mu.vercel.app/en/laboratorio/desinfo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marian-portfolio-mu.vercel.app/laboratorio/desinfo" />
   </url>
 </urlset>

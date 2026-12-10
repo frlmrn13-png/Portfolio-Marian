@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import lapiz from '../assets/decor/lapiz-marino.webp'
-import { cards, casos, expedientes, pages, ui } from '../content'
+import { cards, casos, expedientes, laboratorio, pages, ui } from '../content'
 import { PageShell } from '../ds/layouts/PageShell'
 import { Fichas, Huellas, type Ficha } from '../ds/organisms/Archivo'
 import { CatPaw } from '../ds/molecules/CatPaw'
@@ -12,6 +12,7 @@ import { MarcoMovil, MarcoPortatil } from '../ds/atoms/Marcos'
 import { Threads, type Pt, type ThreadDef } from '../ds/organisms/Threads'
 import { expedienteHref, Link, paths, urlPublica } from '../lib/router'
 import { sinSaltos } from '../lib/sinSaltos'
+import { useRevela } from '../lib/revela'
 import { href } from './Cases'
 import { Boton } from '../ds/atoms/Boton'
 import { Icono } from '../ds/atoms/Icono'
@@ -25,27 +26,6 @@ const pantalla = (caso: string, k: string) =>
   k.endsWith('.svg')
     ? pantallas[`../assets/casos/${caso}/${k}`]
     : pantallas[`../assets/casos/${caso}/${k.startsWith('logo-') ? k : `pant-${k}`}.webp`]
-
-/** Las piezas aparecen al llegar a ellas al bajar (se deslizan un poco y se asientan). */
-function useRevela() {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const raiz = ref.current
-    if (!raiz) return
-    const io = new IntersectionObserver(
-      entradas =>
-        entradas.forEach(en => {
-          if (!en.isIntersecting) return
-          en.target.classList.add(s.vista)
-          io.unobserve(en.target)
-        }),
-      { threshold: 0.12 },
-    )
-    raiz.querySelectorAll('[data-revela]').forEach(el => io.observe(el))
-    return () => io.disconnect()
-  })
-  return ref
-}
 
 /*
  * El hilo rojo une las partes del expediente de chincheta en chincheta: sale
@@ -398,6 +378,8 @@ export function Expediente({ id }: { id: string }) {
   const pr = sol.presencia
 
   const orden = casos.map(c => c.id)
+  // Los experimentos del laboratorio (Path 6) vuelven al laboratorio, no a Proyectos
+  const enLab = !orden.includes(id as (typeof orden)[number])
   // Casos vecinos, en el orden de la carpeta: su expediente si lo tiene, si no su ficha
   const pos = orden.indexOf(id as (typeof orden)[number])
   const vecino = (paso: number) => {
@@ -535,15 +517,15 @@ export function Expediente({ id }: { id: string }) {
   )
 
   return (
-    <PageShell numero={pages.casos.numero}>
+    <PageShell numero={enLab ? pages.laboratorio.numero : pages.casos.numero}>
       <div ref={raiz} className={s.mesa}>
         <Garabatos items={e.garabatos} />
         <Objetos id={id} />
 
         <nav className={s.migas} aria-label={t.migas}>
-          <Link to={href(id)} className={s.volver}>
+          <Link to={enLab ? paths.laboratorio : href(id)} className={s.volver}>
             <Icono nombre="anterior" />
-            {t.volver}
+            {enLab ? laboratorio.volver : t.volver}
           </Link>
         </nav>
 
@@ -1007,6 +989,13 @@ export function Expediente({ id }: { id: string }) {
           </div>
         </section>
 
+        {enLab ? (
+          <nav className={s.final} aria-label={t.navCasos}>
+            <Link to={paths.laboratorio} className={s.volver}>
+              {laboratorio.todos}
+            </Link>
+          </nav>
+        ) : (
         <nav className={s.final} aria-label={t.navCasos}>
           <Link to={ant.href} className={`${s.siguienteCaso} ${s.anteriorCaso}`}>
             <span className={s.etq}>{t.casoAnterior}</span>
@@ -1028,6 +1017,7 @@ export function Expediente({ id }: { id: string }) {
             <Icono nombre="siguiente" />
           </Link>
         </nav>
+        )}
 
         <Threads defs={HILOS} pins={PINES} unit={1} />
       </div>

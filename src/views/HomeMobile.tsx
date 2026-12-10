@@ -12,6 +12,7 @@ import { SelloContacto } from '../ds/molecules/SelloContacto'
 import { Threads, sagPath, type ThreadDef, type ThreadsHandle } from '../ds/organisms/Threads'
 import { exploreCards } from '../lib/explore'
 import { Boton } from '../ds/atoms/Boton'
+import { GafasLab } from '../ds/molecules/GafasLab'
 import s from './HomeMobile.module.css'
 
 /* En vertical las fotos bajan en zigzag; el hilo une la base de cada una con la chincheta de la siguiente */
@@ -161,6 +162,11 @@ export function HomeMobile() {
           </div>
         </section>
       </main>
+
+      {/* Gafas de laboratorio: al pulsarlas te las pones y entras */}
+      <div className={s.laboratorio}>
+        <GafasLab className={s.gafas} giro={-5} />
+      </div>
 
       <footer className={s.footer}>
         <p>Marian · Digital Designer</p>

@@ -1,0 +1,17 @@
+/* Rombo de peligro: señal de los experimentos del laboratorio */
+.rombo {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  fill: #fff;
+  stroke: var(--marino);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.exclamacion {
+  fill: none;
+  stroke: var(--granate);
+  stroke-width: 4;
+  stroke-linecap: round;
+}

@@ -1,7 +1,7 @@
 import { es, type Textos } from './textos/es'
 import { en } from './textos/en'
 
-export type { CardItem, Caso } from './textos/es'
+export type { CardItem, Caso, Experimento } from './textos/es'
 
 /*
  * Textos de la web en el idioma elegido (castellano o inglés). Cada export
@@ -39,3 +39,5 @@ export const casos = vivo('casos')
 export const contacto = vivo('contacto')
 export const ui = vivo('ui')
 export const expedientes = vivo('expedientes')
+export const laboratorio = vivo('laboratorio')
+export const informes = vivo('informes')

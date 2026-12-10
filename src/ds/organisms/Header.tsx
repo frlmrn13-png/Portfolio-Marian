@@ -6,7 +6,7 @@ import { useIdioma } from '../../lib/idioma'
 import { Link, paths, useRouter, type PageName } from '../../lib/router'
 import s from './Header.module.css'
 
-const tabs: PageName[] = ['inicio', 'sobre-mi', 'casos', 'contacto']
+const tabs: PageName[] = ['inicio', 'sobre-mi', 'casos', 'contacto', 'laboratorio']
 
 const idiomas: { id: Idioma; corto: string; nombre: string }[] = [
   { id: 'es', corto: 'ES', nombre: 'Español' },
@@ -28,7 +28,9 @@ export function Logo({ className }: { className?: string }) {
  * Es la navegación secundaria; la principal son las polaroids.
  */
 export function Header({ variant }: { variant: 'stage' | 'flow' }) {
-  const { page } = useRouter()
+  const { page: pagina, path } = useRouter()
+  // Path 6 vive en el laboratorio aunque su dirección siga bajo /casos
+  const page: PageName = /^\/casos\/path6(\/|$)/.test(path) ? 'laboratorio' : pagina
   const { idioma, cambiar } = useIdioma()
   const stage = variant === 'stage'
   const [open, setOpen] = useState(false)

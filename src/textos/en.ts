@@ -1,6 +1,7 @@
 import { encuestaEn } from './encuestaPath6'
 import { paths } from '../lib/router'
 import type { Textos } from './es'
+import { informesEn } from './informesEn'
 
 /*
  * English version of every text on the site. It must keep exactly the same
@@ -22,7 +23,7 @@ export const en: Textos = {
       obra: 'Argonauts of the Western Pacific',
       año: 1922,
     },
-    pagina: '01 / 04',
+    pagina: '01 / 05',
   },
 
   pistas: {
@@ -185,11 +186,12 @@ export const en: Textos = {
 
   pages: {
     'sobre-mi': {
-      numero: '02 / 04',
+      numero: '02 / 05',
       titulo: ['Behind every idea,', 'a good question.'],
     },
-    casos: { numero: '03 / 04', titulo: ['Open projects.'] },
-    contacto: { numero: '04 / 04', titulo: ['Let’s open', 'a new case.'] },
+    casos: { numero: '03 / 05', titulo: ['Open projects.'] },
+    contacto: { numero: '04 / 05', titulo: ['Let’s open', 'a new case.'] },
+    laboratorio: { numero: '05 / 05', titulo: ['Lab.'] },
   },
 
   sobreMi: {
@@ -322,14 +324,6 @@ export const en: Textos = {
       claves: ['Design audit', 'Booking flow', 'Responsive website'],
       nota: ['Brands that', 'leave a mark.'],
     },
-    {
-      id: 'path6',
-      categoria: 'Own product · Mobile app and web',
-      descripcion:
-        'End-to-end product design for Path 6, a marketplace that connects first-time authors with beta readers, proofreaders and illustrators in training. It covers research, visual identity, UX/UI, a design system and a functional prototype for mobile and web.',
-      claves: ['Survey · 60 responses', 'Identity and design system', 'Functional prototype'],
-      nota: ['Every book,', 'its own path.'],
-    },
   ],
 
   contacto: {
@@ -354,6 +348,7 @@ export const en: Textos = {
       'sobre-mi': 'About me | Marian, Digital Designer',
       casos: 'Projects | Marian, Digital Designer',
       contacto: 'Contact | Marian, Digital Designer',
+      laboratorio: 'Lab | Marian, Digital Designer',
     },
     descripciones: {
       inicio:
@@ -363,6 +358,7 @@ export const en: Textos = {
       casos:
         'UX/UI projects by Marian López Solís: the MASSolisapp management platform, the Cecotec app with an assistant and augmented reality, and the Oh My Cat! website.',
       contacto: 'Write to Marian López Solís to start a digital design or user research project.',
+      laboratorio: 'Lab of Marian López Solís: personal projects and experiments, such as Path 6 and two observatories built on open data and AI.',
     },
     noEncontrado: {
       titulo: 'Page not found | Marian, Digital Designer',
@@ -377,6 +373,7 @@ export const en: Textos = {
       'sobre-mi': 'About me',
       casos: 'Projects',
       contacto: 'Contact',
+      laboratorio: 'Lab',
     },
     referencia: {
       clip: 'References',
@@ -1734,4 +1731,80 @@ export const en: Textos = {
       },
     },
   },
+  laboratorio: {
+    gafas: {
+      etiqueta: 'Lab',
+      entrar: 'Put on the goggles and enter the lab',
+      posit: ['Goggles required:', 'click to enter.'],
+    },
+    titulo: 'Lab.',
+    sub: 'Personal projects and experiments: what I try out on my own, with open data and AI agents.',
+    aviso: 'Testing area',
+    cinta: 'Caution · Experimental material · ',
+    sello: 'Experimental',
+    etiquetaCajon: 'Experiments',
+    cuidado: 'Handle with care',
+    estado: 'Status',
+    abrir: 'Read the report',
+    informe: {
+      rotulo: 'Lab report',
+      ficha: 'Record sheet',
+      probar: 'Open the experiment',
+      observaciones: 'Observations',
+      figura: 'Fig.',
+      conclusiones: 'Conclusions',
+      limites: 'Known limits',
+      anterior: 'Previous experiment',
+      siguiente: 'Next experiment',
+      navegacion: 'More experiments',
+      encuesta: 'Prototype survey',
+    },
+    visitar: 'Open the experiment',
+    volver: 'Back to the lab',
+    salir: 'Take off the goggles and go back home',
+    todos: 'See the whole lab',
+    nota: ['Tested here', 'before going live.'],
+    experimentos: [
+      {
+        id: 'path6',
+        codigo: 'EXP-01',
+        nombre: 'Path 6',
+        corto: 'Path 6',
+        tipo: 'Own product · Mobile app and web',
+        texto: 'A marketplace that connects new authors with beta readers, proofreaders and illustrators in training, with rates justified by level. Research, identity, UX/UI and a working prototype.',
+        estado: 'Prototype · being validated',
+        etiquetas: ['Survey · 60 responses', 'Design system', 'Working prototype'],
+        aviso: 'Fragile: prototype',
+        alt: 'Path 6 on a laptop: the home screen with the book’s path',
+        expediente: 'path6',
+      },
+      {
+        id: 'socio',
+        codigo: 'EXP-02',
+        nombre: 'Sociocultural intelligence observatory',
+        corto: 'Socio­cultural observatory',
+        tipo: 'Open data · AI · World map',
+        texto: 'A daily map of the social climate, public narratives and risk in every country, built from open sources. It measures political tension, risk and their trend, with adjustable weights and a daily overview (in Spanish and English).',
+        estado: 'Updated every day',
+        etiquetas: ['V-Dem', 'Press', 'Bluesky', 'AI agents'],
+        aviso: 'Sensitive data',
+        alt: 'Sociocultural intelligence observatory: world map coloured by political tension and the daily overview',
+        url: 'https://observatorio-sociocultural.vercel.app/',
+      },
+      {
+        id: 'desinfo',
+        codigo: 'EXP-03',
+        nombre: 'Disinformation observatory',
+        corto: 'Disinfor­mation',
+        tipo: 'Open data · AI · World map',
+        texto: 'An index of exposure to disinformation in 177 countries and the most fact-checked narratives, with the method in plain sight: factors, weights, uncertainty and limits.',
+        estado: 'Narratives up to date',
+        etiquetas: ['V-Dem', 'RSF', 'GDELT', 'EDMO'],
+        aviso: 'High voltage',
+        alt: 'Disinformation observatory: world map with the exposure index and the country ranking',
+        url: 'https://observatorio-desinformacion.vercel.app/',
+      },
+    ],
+  },
+  informes: informesEn,
 }

@@ -1,0 +1,176 @@
+/* Gafas de laboratorio dibujadas a tinta directamente sobre la mesa, como las anotaciones */
+.gafas {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  rotate: var(--giro, -4deg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Trazos a tinta azul marino; la montura, rellena de azul como con rotulador */
+.svg path {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.svg .montura {
+  fill: #2f5fb3;
+  stroke-width: 1.6;
+}
+
+.svg .cristal {
+  fill: rgb(140 175 225 / 0.16);
+  stroke-width: 1.7;
+}
+
+.svg .patilla {
+  stroke: #2f5fb3;
+  stroke-width: 4.5;
+  opacity: 0.55;
+}
+
+.svg .trama {
+  stroke-width: 0.9;
+  opacity: 0.45;
+}
+
+.svg .linea {
+  stroke-width: 1.3;
+}
+
+
+
+/* Pósit azul, como el de «Sobre mí», pegado junto a las gafas */
+.posit {
+  position: absolute;
+  top: 62%;
+  left: 62%;
+  z-index: -1;
+  display: grid;
+  width: 9.4em;
+  padding: 0.95em 0.6em 0.8em 0.75em;
+  font-family: var(--notas);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(10.5px, 0.8vw, 13.5px);
+  line-height: 1.12;
+  text-align: left;
+  color: var(--marino);
+  background:
+    linear-gradient(180deg, rgb(31 46 77 / 0.07) 0 0.9em, transparent 0.9em),
+    url('../../assets/textures/grain.svg'),
+    linear-gradient(168deg, #e3ebf3, #d3dfeb 60%, #c8d6e4);
+  box-shadow:
+    0 0.05em 0.1em rgb(20 30 50 / 0.18),
+    0.15em 0.8em 0.8em -0.5em rgb(20 30 50 / 0.45);
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 88% 100%, 0 100%);
+  rotate: 6deg;
+  transition:
+    rotate var(--dur-media) var(--ease-out),
+    translate var(--dur-media) var(--ease-out);
+}
+
+/* «Laboratorio», con el subrayado de rotulador burdeos de los pósits */
+.positTit {
+  margin-bottom: 0.3em;
+  font-size: 1.25em;
+}
+
+.positTit::after {
+  content: '';
+  display: block;
+  width: 92%;
+  height: 0.18em;
+  margin-top: 0.2em;
+  border-radius: 1em 0.3em 1em 0.4em;
+  background: var(--granate);
+  opacity: 0.8;
+  rotate: -2deg;
+}
+
+/* Esquina doblada */
+.posit::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12%;
+  height: 16%;
+  background: linear-gradient(225deg, #b9c9da 45%, #9fb3c9 52%, rgb(0 0 0 / 0) 54%);
+}
+
+/* Al pasar el ratón las gafas se balancean, como si las fueras a coger */
+@keyframes balanceo {
+  0% { rotate: 0deg; translate: 0 0; }
+  25% { rotate: -5deg; translate: 0 -6px; }
+  55% { rotate: 4deg; translate: 0 -8px; }
+  80% { rotate: -2deg; translate: 0 -6px; }
+  100% { rotate: 0deg; translate: 0 -6px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gafas:hover .svg {
+    animation: balanceo 700ms var(--ease-out) forwards;
+  }
+
+  .gafas:hover .posit {
+    rotate: 3deg;
+  }
+}
+
+/* Al pulsar: se hunden un poco… */
+.gafas:active .svg {
+  animation: none;
+  scale: 0.96;
+  transition: scale var(--dur-pulsar) var(--ease-out);
+}
+
+/* …y al soltar se levantan de la mesa, como si las cogieras, antes de entrar */
+.cogidas .svg {
+  animation: coger 300ms var(--ease-out) forwards;
+}
+
+.cogidas .posit {
+  rotate: 1deg;
+  translate: 0 -3px;
+}
+
+@keyframes coger {
+  to {
+    rotate: -3deg;
+    translate: 0 -14px;
+    scale: 1.06;
+  }
+}
+
+.gafas:focus-visible {
+  outline: 2px solid var(--granate);
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gafas,
+  .posit {
+    transition: none;
+  }
+
+  .gafas:hover .svg,
+  .cogidas .svg {
+    animation: none;
+  }
+}

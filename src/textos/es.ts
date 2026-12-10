@@ -1,6 +1,7 @@
 import { encuestaEs, type TextosEncuesta } from './encuestaPath6'
 import type { HintText } from '../ds/molecules/Hint'
 import { paths } from '../lib/router'
+import { informesEs } from './informesEs'
 
 /*
  * Textos en castellano (el idioma principal). La versión en inglés está en
@@ -24,7 +25,7 @@ export const home = {
     obra: 'Los argonautas del Pacífico occidental',
     año: 1922,
   },
-  pagina: '01 / 04',
+  pagina: '01 / 05',
 }
 
 /**
@@ -209,11 +210,12 @@ export const cards: Record<CardItem['id'], CardItem> = {
 
 export const pages = {
   'sobre-mi': {
-    numero: '02 / 04',
+    numero: '02 / 05',
     titulo: ['Detrás de cada idea,', 'una buena pregunta.'],
   },
-  casos: { numero: '03 / 04', titulo: ['Proyectos abiertos.'] },
-  contacto: { numero: '04 / 04', titulo: ['Abramos', 'un nuevo caso.'] },
+  casos: { numero: '03 / 05', titulo: ['Proyectos abiertos.'] },
+  contacto: { numero: '04 / 05', titulo: ['Abramos', 'un nuevo caso.'] },
+  laboratorio: { numero: '05 / 05', titulo: ['Laboratorio.'] },
 }
 
 /*
@@ -361,14 +363,6 @@ export const casos: Caso[] = [
     claves: ['Auditoría del diseño', 'Flujo de reserva', 'Web responsive'],
     nota: ['Marcas que', 'dejan huella.'],
   },
-  {
-    id: 'path6',
-    categoria: 'Producto propio · App móvil y web',
-    descripcion:
-      'Diseño de producto end-to-end de Path 6, un marketplace que conecta a autores noveles con lectores beta, correctores e ilustradores en formación. Incluye investigación, identidad visual, UX/UI, sistema de diseño y un prototipo funcional en móvil y web.',
-    claves: ['Encuesta · 60 respuestas', 'Identidad y sistema de diseño', 'Prototipo funcional'],
-    nota: ['Cada libro,', 'su camino.'],
-  },
 ]
 
 export const contacto = {
@@ -390,12 +384,108 @@ export const contacto = {
 }
 
 /** Textos sueltos de la interfaz: menú, etiquetas, formulario y bocetos. */
+/** Laboratorio: proyectos propios y experimentos, en una mesa aparte */
+export type Experimento = {
+  id: 'path6' | 'socio' | 'desinfo'
+  codigo: string
+  nombre: string
+  /** Nombre corto para el lomo del archivador (con guiones blandos donde puede partirse) */
+  corto: string
+  tipo: string
+  texto: string
+  estado: string
+  etiquetas: string[]
+  aviso: string
+  alt: string
+  /** Expediente del portfolio o web del experimento */
+  expediente?: string
+  url?: string
+}
+
+export const laboratorio = {
+  gafas: {
+    etiqueta: 'Laboratorio',
+    entrar: 'Ponerse las gafas y entrar en el laboratorio',
+    posit: ['Gafas obligatorias:', 'clica para entrar.'],
+  },
+  titulo: 'Laboratorio.',
+  sub: 'Proyectos propios y experimentos: lo que pruebo por mi cuenta, con datos abiertos y agentes de IA.',
+  aviso: 'Zona de pruebas',
+  cinta: 'Precaución · Material experimental · ',
+  sello: 'Experimental',
+  etiquetaCajon: 'Experimentos',
+  cuidado: 'Manipular con cuidado',
+  estado: 'Estado',
+  abrir: 'Leer el informe',
+  /** Rótulos del informe de cada experimento */
+  informe: {
+    rotulo: 'Informe de laboratorio',
+    ficha: 'Hoja de registro',
+    probar: 'Abrir el experimento',
+    observaciones: 'Observaciones',
+    figura: 'Fig.',
+    conclusiones: 'Conclusiones',
+    limites: 'Límites conocidos',
+    anterior: 'Experimento anterior',
+    siguiente: 'Siguiente experimento',
+    navegacion: 'Más experimentos',
+    encuesta: 'Encuesta del prototipo',
+  },
+  visitar: 'Abrir el experimento',
+  volver: 'Volver al laboratorio',
+  salir: 'Quitarse las gafas y volver al inicio',
+  todos: 'Ver todo el laboratorio',
+  nota: ['Aquí se prueba', 'antes de publicar.'],
+  experimentos: [
+    {
+      id: 'path6',
+      codigo: 'EXP-01',
+      nombre: 'Path 6',
+      corto: 'Path 6',
+      tipo: 'Producto propio · App móvil y web',
+      texto: 'Un marketplace que conecta a autores noveles con lectores beta, correctores e ilustradores en formación, con tarifas justificadas según el nivel. Investigación, identidad, UX/UI y un prototipo funcional.',
+      estado: 'Prototipo · en validación',
+      etiquetas: ['Encuesta · 60 respuestas', 'Sistema de diseño', 'Prototipo funcional'],
+      aviso: 'Frágil: prototipo',
+      alt: 'Path 6 en un portátil: el inicio con el camino del libro',
+      expediente: 'path6',
+    },
+    {
+      id: 'socio',
+      codigo: 'EXP-02',
+      nombre: 'Observatorio de inteligencia sociocultural',
+      corto: 'Observatorio socio­cultural',
+      tipo: 'Datos abiertos · IA · Mapa del mundo',
+      texto: 'Un mapa diario del clima social, las narrativas públicas y el riesgo en cada país, a partir de fuentes abiertas. Mide la crispación política, el riesgo y su tendencia, con pesos que se pueden cambiar y un panorama del día.',
+      estado: 'Se actualiza cada día',
+      etiquetas: ['V-Dem', 'Prensa', 'Bluesky', 'Agentes de IA'],
+      aviso: 'Datos sensibles',
+      alt: 'Observatorio de inteligencia sociocultural: mapa del mundo coloreado por crispación política y el panorama del día',
+      url: 'https://observatorio-sociocultural.vercel.app/',
+    },
+    {
+      id: 'desinfo',
+      codigo: 'EXP-03',
+      nombre: 'Observatorio de desinformación',
+      corto: 'Desinfor­mación',
+      tipo: 'Datos abiertos · IA · Mapa del mundo',
+      texto: 'Un índice de exposición a la desinformación en 177 países y las narrativas más verificadas, con la metodología a la vista: factores, pesos, incertidumbre y límites.',
+      estado: 'Narrativas al día',
+      etiquetas: ['V-Dem', 'RSF', 'GDELT', 'EDMO'],
+      aviso: 'Alto voltaje',
+      alt: 'Observatorio de desinformación: mapa del mundo con el índice de exposición y el ranking de países',
+      url: 'https://observatorio-desinformacion.vercel.app/',
+    },
+  ] as Experimento[],
+}
+
 export const ui = {
   titulos: {
     inicio: 'Marian | Digital Designer — Diseño digital y UX/UI',
     'sobre-mi': 'Sobre mí | Marian, Digital Designer',
     casos: 'Proyectos | Marian, Digital Designer',
     contacto: 'Contacto | Marian, Digital Designer',
+    laboratorio: 'Laboratorio | Marian, Digital Designer',
   },
   /** Descripción de cada página para buscadores y al compartir el enlace */
   descripciones: {
@@ -406,6 +496,7 @@ export const ui = {
     casos:
       'Proyectos UX/UI de Marian López Solís: la plataforma de gestión MASSolisapp, la app de Cecotec con asistente y realidad aumentada y la web de Oh My Cat!',
     contacto: 'Escribe a Marian López Solís para empezar un proyecto de diseño digital o de investigación con usuarios.',
+    laboratorio: 'Laboratorio de Marian López Solís: proyectos propios y experimentos, como Path 6 y dos observatorios con datos abiertos e IA.',
   },
   /** Título de la página de un expediente */
   noEncontrado: {
@@ -421,6 +512,7 @@ export const ui = {
     'sobre-mi': 'Sobre mí',
     casos: 'Proyectos',
     contacto: 'Contacto',
+    laboratorio: 'Laboratorio',
   },
   referencia: {
     clip: 'Referencias',
@@ -1933,5 +2025,5 @@ export const expedientes: Record<string, Expediente> = {
   },
 }
 
-export const es = { home, pistas, cards, pages, sobreMi, casos, contacto, ui, expedientes }
+export const es = { home, pistas, cards, pages, sobreMi, casos, contacto, ui, expedientes, laboratorio, informes: informesEs }
 export type Textos = typeof es
