@@ -1,9 +1,12 @@
 /* ——— Laboratorio: una mesa blanca, con el hilo rojo y los detalles en azul marino ———
    El blanco del laboratorio es más frío que el papel crudo del resto de la web. */
 .banco {
-  --lab-mesa-1: #eef1f5;
-  --lab-mesa-2: #e2e7ee;
-  --lab-hoja: #fdfdfe;
+  /* Blanco roto, algo gris: más frío que el crudo de la web pero sin deslumbrar */
+  --lab-mesa-1: #e1e5eb;
+  --lab-mesa-2: #d4dae2;
+  --lab-hoja: #eef0f3;
+  --lab-papel-1: #f5f6f8;
+  --lab-papel-2: #e9ecf0;
   --lab-cuadricula: rgb(31 46 77 / 0.1);
   --lab-borde: rgb(31 46 77 / 0.16);
   position: relative;
@@ -115,7 +118,7 @@
   position: relative;
   width: min(100%, 640px);
   padding: clamp(30px, 4vw, 48px) clamp(26px, 4vw, 50px) clamp(30px, 4vw, 44px);
-  background: url('../assets/textures/grain.svg'), linear-gradient(170deg, #ffffff, #f4f6f9);
+  background: url('../assets/textures/grain.svg'), linear-gradient(170deg, var(--lab-papel-1), var(--lab-papel-2));
   background-size: 320px 320px, auto;
   box-shadow: var(--sombra-2);
   rotate: -1deg;
@@ -344,7 +347,7 @@
   position: relative;
   height: 22px;
   margin-top: -2px;
-  background: linear-gradient(180deg, #ffffff, #e6eaf0 70%, #d3d9e2);
+  background: linear-gradient(180deg, var(--lab-papel-1), #dfe3e9 70%, #ccd3dc);
   box-shadow: 0 6px 14px rgb(20 30 50 / 0.18), 0 1px 0 rgb(20 30 50 / 0.2);
 }
 
@@ -408,7 +411,7 @@
   max-width: 62em;
   margin-top: 74px;
   font-size: clamp(14px, 1.12vw, 16px);
-  background: url('../assets/textures/grain.svg'), linear-gradient(175deg, #ffffff, #f4f6f9);
+  background: url('../assets/textures/grain.svg'), linear-gradient(175deg, var(--lab-papel-1), var(--lab-papel-2));
   background-size: 320px 320px, auto;
   border: 1px solid var(--lab-borde);
   box-shadow: var(--sombra-2);
@@ -441,7 +444,7 @@
   position: relative;
   margin: 0.4em 0 0;
   padding: 0.4em;
-  background: #fff;
+  background: var(--lab-papel-1);
   border: 1px solid var(--lab-borde);
   box-shadow: var(--sombra-1);
   rotate: -1deg;

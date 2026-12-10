@@ -11,7 +11,7 @@
 
 /* Hoja blanca común a todas las piezas del informe */
 .papel {
-  background: url('../assets/textures/grain.svg'), linear-gradient(172deg, #ffffff, #f4f6f9);
+  background: url('../assets/textures/grain.svg'), linear-gradient(172deg, var(--lab-papel-1), var(--lab-papel-2));
   background-size: 320px 320px, auto;
   border: 1px solid var(--lab-borde);
   box-shadow: var(--sombra-2);
@@ -90,7 +90,7 @@
 .codigo {
   padding: 0.25em 0.55em 0.2em;
   color: var(--marino);
-  background: #fff;
+  background: var(--lab-papel-1);
   border-radius: 2px;
 }
 
@@ -211,7 +211,7 @@
 .placa {
   position: relative;
   padding: 0.4em;
-  background: #fff;
+  background: var(--lab-papel-1);
   border: 1px solid var(--lab-borde);
   box-shadow: var(--sombra-1);
 }
@@ -477,7 +477,7 @@
 }
 
 .observaciones li {
-  background: url('../assets/textures/grain.svg'), linear-gradient(172deg, #ffffff, #f4f6f9);
+  background: url('../assets/textures/grain.svg'), linear-gradient(172deg, var(--lab-papel-1), var(--lab-papel-2));
   background-size: 320px 320px, auto;
   border: 1px solid var(--lab-borde);
   display: grid;
@@ -511,8 +511,8 @@
 
 /* Los diagramas, en el papel blanco del laboratorio */
 .laminas figure {
-  --papel-1: #ffffff;
-  --papel-2: #f3f5f9;
+  --papel-1: var(--lab-papel-1);
+  --papel-2: var(--lab-papel-2);
 }
 
 /* Aviso de prototipo con datos de ejemplo */
@@ -527,8 +527,8 @@
   line-height: 1.45;
   color: var(--texto);
   background:
-    linear-gradient(#fff, #fff) padding-box,
-    repeating-linear-gradient(-45deg, var(--marino) 0 8px, #fff 8px 16px) border-box;
+    linear-gradient(var(--lab-papel-1), var(--lab-papel-1)) padding-box,
+    repeating-linear-gradient(-45deg, var(--marino) 0 8px, var(--lab-papel-1) 8px 16px) border-box;
   border: 4px solid transparent;
 }
 
@@ -764,7 +764,7 @@
   color: #fff;
   background: var(--lab-azul);
   border-radius: 50%;
-  box-shadow: 0 0 0 0.25em #fff, 0 0 0 0.32em var(--lab-borde);
+  box-shadow: 0 0 0 0.25em var(--lab-papel-1), 0 0 0 0.32em var(--lab-borde);
 }
 
 .protocolo li::after {
@@ -827,7 +827,7 @@
   height: 1.15em;
   border: 2px solid var(--marino);
   border-radius: 2px;
-  background: #fff;
+  background: var(--lab-papel-1);
 }
 
 .conclusiones li::after {
@@ -848,8 +848,8 @@
   padding: 0.2em 1.4em 1.2em;
   border: 5px solid transparent;
   background:
-    linear-gradient(172deg, #ffffff, #f4f6f9) padding-box,
-    repeating-linear-gradient(-45deg, var(--granate) 0 9px, #fff 9px 18px) border-box;
+    linear-gradient(172deg, var(--lab-papel-1), var(--lab-papel-2)) padding-box,
+    repeating-linear-gradient(-45deg, var(--granate) 0 9px, var(--lab-papel-1) 9px 18px) border-box;
   rotate: 0.6deg;
 }
 
