@@ -165,7 +165,7 @@ export function HomeMobile() {
 
       {/* Gafas de laboratorio: al pulsarlas te las pones y entras */}
       <div className={s.laboratorio}>
-        <GafasLab className={s.gafas} giro={-5} />
+        <GafasLab className={s.gafas} giro={-5} papel="debajo" />
       </div>
 
       <footer className={s.footer}>

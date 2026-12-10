@@ -55,63 +55,66 @@
 
 
 
-/* Pósit azul, como el de «Sobre mí», pegado junto a las gafas */
-.posit {
+/* Recorte de papel rasgado propio (no el de la cita): otra silueta y su cinta,
+   al lado de las gafas, sin montarse sobre ellas */
+.papel {
+  composes: hoja-rasgada from global;
+  --rasgado: polygon(1% 5%, 14% 0, 33% 3.5%, 52% 0.5%, 71% 4%, 88% 0, 99% 6%, 96.5% 31%, 100% 54%, 97% 78%, 99.5% 97%,
+    82% 100%, 63% 95.5%, 45% 100%, 27% 96%, 9% 100%, 0 94%, 2.5% 70%, 0 46%, 2.5% 22%);
   position: absolute;
-  top: 62%;
-  left: 62%;
-  z-index: -1;
+  top: 12%;
+  left: 97%;
   display: grid;
-  width: 9.4em;
-  padding: 0.95em 0.6em 0.8em 0.75em;
-  font-family: var(--notas);
-  font-style: italic;
-  font-weight: 600;
+  justify-items: start;
+  width: max-content;
+  padding: 1.05em 1.2em 0.95em 1.1em;
   font-size: clamp(10.5px, 0.8vw, 13.5px);
-  line-height: 1.12;
   text-align: left;
-  color: var(--marino);
-  background:
-    linear-gradient(180deg, rgb(31 46 77 / 0.07) 0 0.9em, transparent 0.9em),
-    url('../../assets/textures/grain.svg'),
-    linear-gradient(168deg, #e3ebf3, #d3dfeb 60%, #c8d6e4);
-  box-shadow:
-    0 0.05em 0.1em rgb(20 30 50 / 0.18),
-    0.15em 0.8em 0.8em -0.5em rgb(20 30 50 / 0.45);
-  clip-path: polygon(0 0, 100% 0, 100% 84%, 88% 100%, 0 100%);
-  rotate: 6deg;
+  rotate: 5deg;
   transition:
     rotate var(--dur-media) var(--ease-out),
     translate var(--dur-media) var(--ease-out);
 }
 
-/* «Laboratorio», con el subrayado de rotulador burdeos de los pósits */
-.positTit {
-  margin-bottom: 0.3em;
-  font-size: 1.25em;
+/* En el móvil el papel va debajo de las gafas, un poco a la derecha */
+.debajo {
+  top: 86%;
+  left: auto;
+  right: 2%;
+  rotate: -3deg;
 }
 
-.positTit::after {
-  content: '';
-  display: block;
-  width: 92%;
-  height: 0.18em;
-  margin-top: 0.2em;
-  border-radius: 1em 0.3em 1em 0.4em;
-  background: var(--granate);
-  opacity: 0.8;
-  rotate: -2deg;
+/* La cinta, cruzada en la esquina de arriba a la derecha */
+.cinta {
+  composes: cinta from global;
+  top: -0.5em;
+  right: -0.9em;
+  width: 3.4em;
+  height: 1.05em;
+  rotate: 38deg;
 }
 
-/* Esquina doblada */
-.posit::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 12%;
-  height: 16%;
-  background: linear-gradient(225deg, #b9c9da 45%, #9fb3c9 52%, rgb(0 0 0 / 0) 54%);
+/* «Laboratorio», en la cursiva granate de las notas */
+.papelTit {
+  font-family: var(--notas);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.5em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--granate);
+}
+
+/* La instrucción, en dos líneas cortas */
+.papelLinea {
+  margin-top: 0.4em;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.8em;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--tinta);
 }
 
 /* Al pasar el ratón las gafas se balancean, como si las fueras a coger */
@@ -128,7 +131,7 @@
     animation: balanceo 700ms var(--ease-out) forwards;
   }
 
-  .gafas:hover .posit {
+  .gafas:hover .papel {
     rotate: 3deg;
   }
 }
@@ -145,7 +148,7 @@
   animation: coger 300ms var(--ease-out) forwards;
 }
 
-.cogidas .posit {
+.cogidas .papel {
   rotate: 1deg;
   translate: 0 -3px;
 }
@@ -165,7 +168,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gafas,
-  .posit {
+  .papel {
     transition: none;
   }
 

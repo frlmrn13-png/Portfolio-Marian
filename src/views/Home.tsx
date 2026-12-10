@@ -128,7 +128,7 @@ export function Home({ unit }: { unit: number }) {
           {/* ——— Hero ——— */}
           <div className={s.center}>
             {/* Gafas de laboratorio sobre la mesa: al pulsarlas te las pones y entras */}
-            <GafasLab style={{ ...box(950, 436, 156, 94), zIndex: 31 }} giro={-4} />
+            <GafasLab style={{ ...box(820, 96, 150, 90), zIndex: 31 }} giro={-3} />
             <section className={s.hero} style={box(470, 248, 566)} aria-labelledby="titulo">
               <p className={s.etiqueta}>{home.etiqueta}</p>
               <h1 id="titulo" className={s.titulo}>

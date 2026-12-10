@@ -33,10 +33,21 @@ function Dibujo() {
 }
 
 /**
- * Las gafas de laboratorio, dibujadas a tinta sobre la mesa, con un pósit al
- * lado. Al pasar el ratón se balancean; al pulsarlas, entras en el laboratorio.
+ * Las gafas de laboratorio, dibujadas a tinta sobre la mesa, con un trozo de
+ * papel al lado. Al pasar el ratón se balancean; al pulsarlas, entras en el laboratorio.
  */
-export function GafasLab({ className = '', style, giro = -4 }: { className?: string; style?: CSSProperties; giro?: number }) {
+export function GafasLab({
+  className = '',
+  style,
+  giro = -4,
+  papel = 'lado',
+}: {
+  className?: string
+  style?: CSSProperties
+  giro?: number
+  /** Dónde va el papel: al lado de las gafas (mesa ancha) o debajo (móvil) */
+  papel?: 'lado' | 'debajo'
+}) {
   const { navigate } = useRouter()
 
   const [cogidas, setCogidas] = useState(false)
@@ -63,11 +74,14 @@ export function GafasLab({ className = '', style, giro = -4 }: { className?: str
       aria-label={laboratorio.gafas.entrar}
     >
       <Dibujo />
-      <span className={s.posit} aria-hidden="true">
-        <span className={s.positTit}>{laboratorio.gafas.etiqueta}</span>
-        {laboratorio.gafas.posit.map(l => (
-          <span key={l}>{l}</span>
-        ))}
+      <span className={`${s.papel} ${papel === 'debajo' ? s.debajo : ''}`} aria-hidden="true">
+        <span className={s.cinta} />
+        <span className={s.papelTit}>{laboratorio.gafas.etiqueta}</span>
+        <span className={s.papelLinea}>
+          {laboratorio.gafas.posit[0]}
+          <br />
+          {laboratorio.gafas.posit[1]}
+        </span>
       </span>
     </button>
   )
